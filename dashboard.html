@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Rural School ERP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>📚 Student Portal</h2>
+            <nav>
+                <button class="nav-btn active" data-section="profile">👤 Profile</button>
+                <button class="nav-btn" data-section="attendance">📅 Attendance</button>
+                <button class="nav-btn" data-section="timetable">⏰ Timetable</button>
+                <button class="nav-btn" data-section="assignments">📝 Assignments</button>
+                <button class="nav-btn" data-section="results">📊 Results</button>
+                <button class="nav-btn" data-section="fees">💰 Fee Status</button>
+                <button class="nav-btn" data-section="announcements">📢 Announcements</button>
+                <button class="nav-btn" id="logoutBtn">🚪 Logout</button>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1 id="studentName">Welcome, Student!</h1>
+                <div class="date-time" id="dateTime"></div>
+            </div>
+
+            <div id="profile" class="section active">
+                <h2>Student Profile</h2>
+                <div class="profile-card">
+                    <p><strong>Name:</strong> <span id="profileName">Rahul Sharma</span></p>
+                    <p><strong>Roll Number:</strong> <span id="profileRoll">2024001</span></p>
+                    <p><strong>Class:</strong> <span id="profileClass">10th Grade</span></p>
+                    <p><strong>Section:</strong> <span id="profileSection">A</span></p>
+                    <p><strong>Father's Name:</strong> <span id="profileFather">Mr. Suresh Sharma</span></p>
+                    <p><strong>Mother's Name:</strong> <span id="profileMother">Mrs. Meena Sharma</span></p>
+                    <p><strong>Contact:</strong> <span id="profileContact">9876543210</span></p>
+                </div>
+            </div>
+
+            <div id="attendance" class="section">
+                <h2>Attendance Record</h2>
+                <div class="stats-card">
+                    <div class="stat">
+                        <h3>Total Working Days</h3>
+                        <p id="totalDays">120</p>
+                    </div>
+                    <div class="stat">
+                        <h3>Present Days</h3>
+                        <p id="presentDays">108</p>
+                    </div>
+                    <div class="stat">
+                        <h3>Attendance %</h3>
+                        <p id="attendancePercent">90%</p>
+                    </div>
+                </div>
+                <div class="attendance-table">
+                    <h3>Monthly Attendance</h3>
+                    <table>
+                        <thead>
+                            <tr><th>Month</th><th>Present</th><th>Total</th><th>%</th></tr>
+                        </thead>
+                        <tbody id="attendanceTable">
+                            <tr><td>January</td><td>22</td><td>24</td><td>92%</td></tr>
+                            <tr><td>February</td><td>20</td><td>22</td><td>91%</td></tr>
+                            <tr><td>March</td><td>18</td><td>20</td><td>90%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="timetable" class="section">
+                <h2>Class Timetable</h2>
+                <table class="timetable">
+                    <thead>
+                        <tr><th>Time</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>8:00 - 9:00</td><td>Math</td><td>Science</td><td>Math</td><td>English</td><td>Hindi</td></tr>
+                        <tr><td>9:00 - 10:00</td><td>Science</td><td>Math</td><td>English</td><td>Science</td><td>Math</td></tr>
+                        <tr><td>10:00 - 11:00</td><td>Hindi</td><td>English</td><td>Science</td><td>Math</td><td>Social</td></tr>
+                        <tr><td>11:00 - 12:00</td><td>Social</td><td>Hindi</td><td>Social</td><td>Hindi</td><td>Science</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="assignments" class="section">
+                <h2>Assignments</h2>
+                <div id="assignmentList" class="assignment-list">
+                    <!-- Dynamic assignments will load here -->
+                </div>
+            </div>
+
+            <div id="results" class="section">
+                <h2>Exam Results</h2>
+                <table class="results-table">
+                    <thead>
+                        <tr><th>Subject</th><th>Mid-term</th><th>Final</th><th>Grade</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Mathematics</td><td>85</td><td>88</td><td>A</td></tr>
+                        <tr><td>Science</td><td>78</td><td>82</td><td>B+</td></tr>
+                        <tr><td>English</td><td>90</td><td>92</td><td>A+</td></tr>
+                        <tr><td>Hindi</td><td>82</td><td>85</td><td>A</td></tr>
+                        <tr><td>Social Studies</td><td>75</td><td>80</td><td>B+</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="fees" class="section">
+                <h2>Fee Status</h2>
+                <div class="fee-card">
+                    <p><strong>Total Fees:</strong> ₹15,000</p>
+                    <p><strong>Paid Amount:</strong> ₹12,000</p>
+                    <p><strong>Pending Amount:</strong> ₹3,000</p>
+                    <p><strong>Last Payment Date:</strong> 15th March 2026</p>
+                    <p><strong>Next Due Date:</strong> 30th April 2026</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 80%">80% Paid</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="announcements" class="section">
+                <h2>School Announcements</h2>
+                <div class="announcement-list">
+                    <div class="announcement">📢 Summer vacation from 15th May to 30th June</div>
+                    <div class="announcement">📝 Final exams start from 1st April</div>
+                    <div class="announcement">🎓 Parent-teacher meeting on 25th March</div>
+                    <div class="announcement">💰 Fee submission deadline extended to 31st March</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chatbot -->
+        <div class="chatbot-container">
+            <div class="chatbot-header" id="chatbotHeader">
+                🤖 AI Assistant <span class="close-chat">×</span>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="bot-message">Hello! I'm your AI assistant. Ask me anything about school!</div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatInput" placeholder="Ask me...">
+                <button id="sendChat">Send</button>
+            </div>
+        </div>
+        <button class="chatbot-toggle" id="chatbotToggle">💬</button>
+    </div>
+
+    <script src="chatbot.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
